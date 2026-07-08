@@ -1,0 +1,33 @@
+body {
+    /* background-image: url('../assets/css-pattern-by-magicpattern.png'); */
+    background: radial-gradient(circle, #4A3D23 10%, transparent 11%);
+    background-size: 1em 1em;
+    background-color: #362C1C;
+    opacity: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+}
+
+.container h3 {
+    color: #EFDFC2;
+}
+
+.container h1 {
+    color: #F8B51F;
+}
+
+.container hr {
+    border-color: #F8B51F;
+}
+
+.container i {
+    color: #EFDFC2;
+}
