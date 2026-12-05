@@ -1,14 +1,13 @@
-let count = Number(localStorage.getItem('saveTimer')) || 0;
-let number;
-const timer = document.getElementById('timer');
+const startTime = new Date("2026-12-06T00:00:00+07:00").getTime();
+const timer = document.getElementById("timer");
 
-timer.innerText = count;
-
-function Display(){
-    count++;
-    timer.innerText = count;
-    localStorage.setItem('saveTimer', count);
+function updateTimer() {
+	const elapsed = Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+	timer.textContent = elapsed;
 }
 
-clearInterval(number);
-number = setInterval(Display, 1000);
+updateTimer();
+setInterval(updateTimer, 1000);
+document.addEventListener("visibilitychange", () => {
+	if (!document.hidden) updateTimer();
+});
