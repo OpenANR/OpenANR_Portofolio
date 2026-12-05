@@ -1,33 +1,292 @@
-body {
-    /* background-image: url('../assets/css-pattern-by-magicpattern.png'); */
-    background: radial-gradient(circle, #4A3D23 10%, transparent 11%);
-    background-size: 1em 1em;
-    background-color: #362C1C;
-    opacity: 1;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
+* {
+	font-family: 'Montserrat', sans-serif;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	color: #ffffff;
 }
 
-.container {
-    text-align: center;
+html, body {
+	background-color: #000000;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
 }
 
-.container h3 {
-    color: #EFDFC2;
+header {
+	display: flex;
+	background-color: #0a0a0a;
+	width: 100%;
+	padding: 15px 150px;
+	justify-content: space-between;
+	align-items: center;
+	border-bottom: 1px solid #242424;
+	position: sticky;
+	top: 0;
+	z-index: 1000;
 }
 
-.container h1 {
-    color: #F8B51F;
+header .header-left {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 30px;
 }
 
-.container hr {
-    border-color: #F8B51F;
+header .header-left .imgLogo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
 }
 
-.container i {
-    color: #EFDFC2;
+header .header-left .imgLogo .logo {
+	width: 40px;
+	height: auto;
+}
+
+header .header-left .imgLogo p {
+	font-weight: bold;
+	font-size: 18px;
+}
+
+header .header-left nav {
+	display: flex;
+	gap: 30px;
+}
+
+header .header-left nav ul {
+	display: flex;
+	list-style-type: none;
+	gap: 30px;
+	justify-content: center;
+	align-items: center;
+}
+
+header .header-left nav ul .dropdown-toggle {
+	position: relative;
+}
+
+header .header-left nav ul .dropdown-toggle .dropdown-menu {
+	position: absolute;
+	display: none;
+	flex-direction: column;
+	background-color: #0a0a0a;
+	padding: 8px 0;
+	min-width: 160px;
+	border: 1px solid #242424;
+	border-radius: 6px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+	top: 50px;
+	left: 0;
+	z-index: 1000;
+	gap: 0;
+}
+
+header .header-left nav ul .dropdown-toggle .dropdown-menu.active {
+	display: flex;
+}
+
+header .header-left nav ul .dropdown-toggle .dropdown-menu li {
+	width: 100%;
+	padding: 0;
+}
+
+header .header-left nav ul .dropdown-toggle .dropdown-menu li a {
+	display: block;
+	width: 100%;
+	padding: 10px 16px;
+	color: #888888;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+header .header-left nav ul .dropdown-toggle .dropdown-menu li a:hover {
+	background-color: #ffffff;
+	color: #000000;
+}
+
+header .header-left nav ul li a {
+	text-decoration: none;
+	color: #888888;
+	transition: color 0.15s;
+}
+
+header .header-left nav ul li a:hover {
+	color: #ffffff;
+}
+
+header .header-right {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 20px;
+}
+
+header .header-right .github-icon a {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	border-radius: 50px;
+	padding: 7px 12px;
+	outline: 1px solid #ffffff;
+	text-decoration: none;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+header .header-right .github-icon a:hover {
+	background-color: #ffffff;
+	color: #000000;
+}
+
+header .header-right .github-icon p {
+	font-size: 12px;
+	transition: color 0.2s;
+}
+
+header .header-right .github-icon a:hover p {
+	color: #000000;
+}
+
+header .header-right .github-icon svg {
+	width: 20px;
+	transition: fill 0.2s;
+}
+
+header .header-right .github-icon a:hover svg path {
+	fill: #000000;
+}
+
+main {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 60px 20px;
+}
+
+.hero {
+	text-align: center;
+	max-width: 700px;
+	width: 100%;
+}
+
+.hero-content h3 {
+	color: #f7f5f1;
+	font-size: 20px;
+	margin-bottom: 12px;
+	letter-spacing: 1px;
+	/* text-transform: uppercase; */
+}
+
+.hero-content h1 {
+	color: #e9e6df;
+	font-size: 32px;
+	margin-bottom: 30px;
+	line-height: 1.4;
+}
+
+.hero-content .logo {
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.timer-box {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 28px;
+	background: radial-gradient(circle, #4A3D23 10%, transparent 11%);
+	background-size: 1em 1em;
+	background-color: #0a0a0a;
+	border: 1px solid #242424;
+	border-radius: 10px;
+	font-size: 18px;
+	color: #e9e6df;
+}
+
+.timer-box span:first-child {
+	color: #888888;
+	font-size: 16px;
+}
+
+#timer {
+	color: #f7f5f1;
+	font-weight: bold;
+	font-size: 24px;
+}
+
+footer {
+	display: flex;
+	flex-direction: column;
+}
+
+footer .footer-bottom {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 25px 150px;
+	border-top: 1px solid #242424;
+	background-color: #0a0a0a;
+}
+
+footer .footer-bottom p {
+	font-size: 14px;
+	color: #ffffff;
+}
+
+footer .footer-bottom .sosmed-icon {
+	display: flex;
+	gap: 20px;
+}
+
+footer .footer-bottom .sosmed-icon a svg {
+	width: 24px;
+}
+
+footer .footer-bottom .sosmed-icon a svg path {
+	fill: #888888;
+	transition: fill 0.2s ease;
+}
+
+footer .footer-bottom .sosmed-icon a:hover svg path {
+	fill: #ffffff;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+	header {
+		padding: 15px 20px;
+		flex-wrap: wrap;
+		gap: 15px;
+	}
+
+	header .header-left {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 15px;
+		width: 100%;
+	}
+
+	header .header-left nav ul {
+		flex-wrap: wrap;
+		gap: 15px;
+	}
+
+	header .header-right {
+		width: 100%;
+		justify-content: flex-end;
+	}
+
+	footer .footer-bottom {
+		padding: 25px 20px;
+		flex-direction: column;
+		gap: 15px;
+		text-align: center;
+	}
+
+	.hero-content h1 {
+		font-size: 24px;
+	}
 }
