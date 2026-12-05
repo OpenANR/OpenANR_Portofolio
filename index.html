@@ -81,23 +81,6 @@
 	</footer>
 
 	<script src="/js/script.js"></script>
-	<script>
-		const dropdownToggle = document.querySelector('.dropdown-toggle');
-		const dropdownMenu = document.querySelector('.dropdown-menu');
-
-		dropdownToggle.addEventListener('click', function (event) {
-			event.preventDefault();
-			dropdownMenu.classList.toggle('active');
-		});
-
-		window.addEventListener('click', function (event) {
-			if (!event.target.closest('.dropdown-toggle')) {
-				if (dropdownMenu.classList.contains('active')) {
-					dropdownMenu.classList.remove('active');
-				}
-			}
-		});
-	</script>
 </body>
 
 </html>
